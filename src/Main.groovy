@@ -4,8 +4,9 @@
 // The program presents a menu and will continue to loop until the user
 // selects the "Exit" option.
 
-import java.util.Scanner
-
+import java.awt.datatransfer.StringSelection
+import java.awt.Toolkit
+import java.awt.datatransfer.Clipboard
 /**
  * Entry point for the DigTube program.
  *
@@ -38,19 +39,27 @@ static void main(String[] args) {
             continue
         }
 
+        String keyphrase = ""
         switch (choice) {
             case 1:
-                println dt.randomVideo()
+                keyphrase = dt.randomVideo()
+                Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
+                println keyphrase
                 break
             case 2:
-                println dt.randomNewVideo()
+                keyphrase = dt.randomNewVideo()
+                Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
+                println keyphrase
                 break
             case 3:
-                println dt.randomOldVideo()
+                keyphrase = dt.randomOldVideo()
+                Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
+                println keyphrase
                 break
             case 4:
                 // specificKeyphrase() prompts its own input and returns; then we loop back
-                dt.specificKeyphrase()
+                keyphrase = dt.specificKeyphrase()
+                Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
                 break
             case 5:
                 println "Exiting the program. Goodbye!"
@@ -1008,7 +1017,6 @@ class digTube {
                     return result
                 } catch (Exception ex) {
                     println("Failed to call ${selected.method} with modifier: " + ex.getMessage())
-                    return
                 }
             }
         } else {
@@ -1018,7 +1026,6 @@ class digTube {
                 return result
             } catch (MissingMethodException mme) {
                 println("Failed to call ${selected.method}: " + mme.getMessage())
-                return
             }
         }
     }

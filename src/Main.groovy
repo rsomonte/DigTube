@@ -25,8 +25,9 @@ static void main(String[] args) {
         println "1. Get a random video with ~0 views\n" +
                 "2. Get a random brand new video with ~0 views\n" +
                 "3. Get a random old & forgotten video with ~0 views\n" +
-                "4. Get a specific keyphrase\n" +
-                "5. Exit the program\n"
+                "4. Get a random low view video (2006-2008 range)\n" +
+                "5. Get a specific keyphrase\n" +
+                "6. Exit the program\n"
         print "Enter choice: "
 
         int choice = -1
@@ -35,7 +36,7 @@ static void main(String[] args) {
         } else {
             // consume the invalid token and loop again
             def bad = scanner.next()
-            println "Invalid input ('${bad}'). Please enter a number between 1 and 5."
+            println "Invalid input ('${bad}'). Please enter a number between 1 and 6."
             continue
         }
 
@@ -57,11 +58,16 @@ static void main(String[] args) {
                 println keyphrase
                 break
             case 4:
+                keyphrase = dt.lowViewVideo2000()
+                Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
+                println keyphrase
+                break
+            case 5:
                 // specificKeyphrase() prompts its own input and returns; then we loop back
                 keyphrase = dt.specificKeyphrase()
                 Clipboard clip = Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(keyphrase), null)
                 break
-            case 5:
+            case 6:
                 println "Exiting the program. Goodbye!"
                 scanner.close()
                 return
@@ -90,8 +96,8 @@ class digTube {
      * @return a generated keyphrase string (e.g. "IMG 0123", "PXL 20230910")
      */
     def randomNewVideo() {
-        //generate a random number between 1 and 30 (inclusive)
-        int randomNum = (int) (Math.random() * 30) + 1
+        //generate a random number between 1 and 81 (inclusive)
+        int randomNum = (int) (Math.random() * 81) + 1
         switch (randomNum) {
             case 1:
                 return IMG()
@@ -153,6 +159,108 @@ class digTube {
                 return ComOculusMetacam()
             case 30:
                 return Desktop()
+            case 31:
+                return Videoplayback()
+            case 32:
+                return VideoOutput()
+            case 33:
+                return KM()
+            case 34:
+                return PortraitVideoNannyCanon()
+            case 35:
+                return Sequence()
+            case 36:
+                return VideoAssignment()
+            case 37:
+                return UntitledVideoMadeClipchamp()
+            case 38:
+                return Bandicam()
+            case 39:
+                return UntitledDesign()
+            case 40:
+                return Javaw()
+            case 41:
+                return Injected()
+            case 42:
+                return YouCutYYYYMMDD()
+            case 43:
+                return KmYYYYMMDD()
+            case 44:
+                return SimplescreenrecorderYYYYMMDD()
+            case 45:
+                return _720pYYMMDD()
+            case 46:
+                return XRecorderYYYYMMDD()
+            case 47:
+                return XRecorderDDMMYYYY()
+            case 48:
+                return WAVIDYYYYMMDD()
+            case 49:
+                return ARDrone20VideoYYYY()
+            case 50:
+                return SCRYYYYMMDD()
+            case 51:
+                return FlipagramMonthYYYY()
+            case 52:
+                return ChromeYYYYMMDD()
+            case 53:
+                return BandicamYYYYMMDD()
+            case 54:
+                return ScreenRecordingYYYYMMDD()
+            case 55:
+                return MicrosoftTeamsVideo()
+            case 56:
+                return AxonFlexVideo()
+            case 57:
+                return TestUpload()
+            case 58:
+                return Moviemakeronlinecom()
+            case 59:
+                return myvideoconvert2videocom()
+            case 60:
+                return Myvideoimagetovideocom()
+            case 61:
+                return YouTubeSlideshowCreator()
+            case 62:
+                return YouTubeVideoEditor()
+            case 63:
+                return SentFromMyBlackberrySmartphone()
+            case 64:
+                return VideoFromTweetcaster()
+            case 65:
+                return MyEzvidVideo()
+            case 66:
+                return UploadedFromAndroidPhone()
+            case 67:
+                return XiaoYingvideo()
+            case 68:
+                return ProjectOfDDMth2011PDT()
+            case 69:
+                return WebcamvideofromDate()
+            case 70:
+                return Iw3mpYYYYMMDD()
+            case 71:
+                return CODWAWMPYYYYMMDD()
+            case 72:
+                return Hl2YYYYMMDD()
+            case 73:
+                return GrandTheftAuto5YYYYMMDD()
+            case 74:
+                return JavawYYYYMMDD()
+            case 75:
+                return KazamScreencast000XX()
+            case 76:
+                return CADDX0000XX()
+            case 77:
+                return ZOE00XX()
+            case 78:
+                return Video_ts_vob()
+            case 79:
+                return VOB()
+            case 80:
+                return copyVideoCyrillic()
+            case 81:
+                return copyVideoCyrillicFull()
         }
     }
 
@@ -214,15 +322,15 @@ class digTube {
         return date
     }
 
-    // --- simple pattern generator methods (kept short / self-explanatory) ---
+    // new video methods ------------------------------------------------
 
-    // format: "IMG ####" (4 digits)
+    // format: "IMG XXXX" (4 digits) TODO: IMG and MVI don't have modifiers for new videos
     def IMG() {
-        // format: IMG ####
+        // format: IMG XXXX
         return "IMG " + randomXXXX()
     }
 
-    // format: "MVI ####" (4 digits)
+    // format: "MVI XXXX" (4 digits)
     def MVI() {
         return "MVI " + randomXXXX()
     }
@@ -258,12 +366,12 @@ class digTube {
 
     // format: "My Movie X.Y..." (floating suffix)
     def MyMovie() {
-        return "My Movie " + (Math.random() + 1)
+        return "\"My Movie " + (Math.random() + 1) + "\""
     }
 
     // format: "My Edited Video"
     def MyEditedVideo() {
-        return "My Edited Video"
+        return "\"My Edited Video\""
     }
 
     // format: "/Storage/Emulated"
@@ -271,7 +379,7 @@ class digTube {
         return "/Storage/Emulated"
     }
 
-    // format: "PXL YYYYMMDD"
+    // format: "PXL YYYYMMDD" TODO: PXL doesn't have modifiers for new videos
     def PXL() {
         return "PXL " + YYYYMMDDGenNew(2020)
     }
@@ -337,11 +445,11 @@ class digTube {
         return "Robloxapp"
     }
 
-    // format: returns one of ".MP4", ".AVI", ".MOV", ".3gp", ".WMV"
+    // format: returns one of ".MP4", ".AVI", ".MOV", ".3gp", ".WMV", ".FLAC", ".WAV", ".3g2"
     def videoExtensions(int modifier = 0) {
         switch (modifier) {
             case 0:
-                int randomNum = (int) (Math.random() * 5) + 1
+                int randomNum = (int) (Math.random() * 8) + 1
                 return videoExtensions(randomNum)
             case 1:
                 return ".MP4"
@@ -353,15 +461,21 @@ class digTube {
                 return ".3gp"
             case 5:
                 return ".WMV"
+            case 6:
+                return ".FLAC"
+            case 7:
+                return ".WAV"
+            case 8:
+                return ".3g2"
         }
     }
 
-    // format: ".FLAC"
+    // format: ".FLAC" TODO: remove
     def copyMusicExtensions() {
         return ".FLAC"
     }
 
-    // format: ".WAV"
+    // format: ".WAV" TODO: remove
     def userCreatedMusicExtensions() {
         return ".WAV"
     }
@@ -421,6 +535,63 @@ class digTube {
         return "Desktop " + date.substring(0, 4) + " " + date.substring(4, 6) + " " + date.substring(6, 8)
     }
 
+    // format: "Videoplayback"
+    def Videoplayback() {
+        return "Videoplayback"
+    }
+
+    // format: "Video Output"
+    def VideoOutput() {
+        return "Video Output"
+    }
+
+    // format: "KM YYYYMMDD"
+    def KM() {
+        return "KM " + YYYYMMDDGenNew() // TODO: it should have YYYYMMDD
+    }
+
+    // format: "Portrait Video Nanny Canon"
+    def PortraitVideoNannyCanon() {
+        return "Portrait Video Nanny Canon" //NSFW
+    }
+
+    // format: "Sequence 01 1"
+    def Sequence() {
+        return "Sequence 01 1"
+    }
+
+    // format: "Video Assignment"
+    def VideoAssignment() {
+        return "Video Assignment" // School Projects
+    }
+
+    // format: "Untitled Video Made with Clipchamp"
+    def UntitledVideoMadeClipchamp() {
+        return "Untitled Video Made with Clipchamp"
+    }
+
+    // format: "Bandicam"
+    def Bandicam() {
+        return "Bandicam"
+    }
+
+    // format: "Untitled Design"
+    def UntitledDesign() {
+        return "Untitled Design"
+    }
+
+    // format: "Javaw"
+    def Javaw() {
+        return "Javaw" // Minecraft Videos
+    }
+
+    // format: "Injected"
+    def Injected() {
+        return "Injected" // Filter: 360 Video
+    }
+
+    // end of new video methods ------------------------------------------------
+
     // old forgotten video methods ------------------------------------------------
 
     /**
@@ -430,8 +601,8 @@ class digTube {
      * @return a generated keyphrase string representing an older filename format
      */
     def randomOldVideo() {
-        //generate a random number between 1 and 65 (inclusive)
-        int randomNum = (int) (Math.random() * 65) + 1
+        //generate a random number between 1 and 179 (inclusive)
+        int randomNum = (int) (Math.random() * 179) + 1
         switch (randomNum) {
             case 1:
                 return IMG()
@@ -563,88 +734,314 @@ class digTube {
                 return Copy4()
             case 65:
                 return Video4()
+            case 66:
+                return MUSIC0X()
+            case 67:
+                return RECXXXX()
+            case 68:
+                return AVI00XXX()
+            case 69:
+                return AVI0XXX()
+            case 70:
+                return M4H0XXXX()
+            case 71:
+                return M4V0XXXX()
+            case 72:
+                return SDC1XXXX()
+            case 73:
+                return SANYXXXX()
+            case 74:
+                return HPIMXXXX()
+            case 75:
+                return DEDCXXXX()
+            case 76:
+                return XXXXmp4()
+            case 77:
+                return VID0XXXX()
+            case 78:
+                return DSC0XXXX()
+            case 79:
+                return CAM0XXXX()
+            case 80:
+                return AMBAXXXX()
+            case 81:
+                return HDV0XXXX()
+            case 82:
+                return DSCIXXXX()
+            case 83:
+                return SNV3XXXX()
+            case 84:
+                return MOVXXXXA()
+            case 85:
+                return Zi6XXXX()
+            case 86:
+                return ClipXXXX()
+            case 87:
+                return YDXJXXXX()
+            case 88:
+                return _0XXXXMTS()
+            case 89:
+                return SSPXXXX()
+            case 90:
+                return _00XXXXA()
+            case 91:
+                return IMAGXXXX()
+            case 92:
+                return CXXXX()
+            case 93:
+                return SUNPXXXX()
+            case 94:
+                return PictureXXX()
+            case 95:
+                return PC10XXXX()
+            case 96:
+                return PTDCXXXX()
+            case 97:
+                return VideoCyrillicXXXX()
+            case 98:
+                return VCLPXXXX()
+            case 99:
+                return FHDXXXX()
+            case 100:
+                return Moto_0XXX()
+            case 101:
+                return WEB_0XXX()
+            case 102:
+                return P1XX0XXX()
+            case 103:
+                return im000XXX()
+            case 104:
+                return ZOOM0XXX()
+            case 105:
+                return SVA0XXX()
+            case 106:
+                return VideoplaybackXXX()
+            case 107:
+                return GEDV0XXX()
+            case 108:
+                return _00010XXX()
+            case 109:
+                return ACTP0XXX()
+            case 110:
+                return PAXX0XXX()
+            case 111:
+                return PBXX0XXX()
+            case 112:
+                return IM000XXX()
+            case 113:
+                return MAV0XXX()
+            case 114:
+                return MOVIE0XXX()
+            case 115:
+                return ANMR0XXX()
+            case 116:
+                return SnimekXXX()
+            case 117:
+                return DIGI0XXX()
+            case 118:
+                return ASF0XXX()
+            case 119:
+                return VXX0XXX()
+            case 120:
+                return IONX0XXX()
+            case 121:
+                return VICO0XXX()
+            case 122:
+                return ArcSoftVideoXXX()
+            case 123:
+                return PRMS0XXX()
+            case 124:
+                return SMOV0XXX()
+            case 125:
+                return RCA0XXX()
+            case 126:
+                return MOVA0XXX()
+            case 127:
+                return SequenceXXX()
+            case 128:
+                return WideoXXX()
+            case 129:
+                return MAX0XXX()
+            case 130:
+                return MDGC0XXX()
+            case 131:
+                return PCDV0XXX()
+            case 132:
+                return HD00XXX()
+            case 133:
+                return Filmato0XXX()
+            case 134:
+                return IlMioFilmatoX()
+            case 135:
+                return LOOP0XXX()
+            case 136:
+                return MAX_0XXX()
+            case 137:
+                return SMDC0XXX()
+            case 138:
+                return HUNT0XXX()
+            case 139:
+                return ACXS0XXX()
+            case 140:
+                return MVCXXXV()
+            case 141:
+                return MA000XX()
+            case 142:
+                return MMF00XX()
+            case 143:
+                return G01000XX()
+            case 144:
+                return PCXX00XX()
+            case 145:
+                return SequenceXX_X()
+            case 146:
+                return MyProjectX()
+            case 147:
+                return SprintPictureMail()
+            case 148:
+                return Tempvideoforshare()
+            case 149:
+                return MyStopMotionMovie()
+            case 150:
+                return Dvgrab()
+            case 151:
+                return pictureMail()
+            case 152:
+                return media13gp()
+            case 153:
+                return media13g2()
+            case 154:
+                return video3g2()
+            case 155:
+                return newMultimediaMessage()
+            case 156:
+                return multimediaMessage()
+            case 157:
+                return videofrommyphone()
+            case 158:
+                return videouploadedfrommymobilephone()
+            case 159:
+                return ForMonthDDYYYY()
+            case 160:
+                return RecordedonDateFlipVideoCamcorder()
+            case 161:
+                return Video0XX()
+            case 162:
+                return Vid0XX()
+            case 163:
+                return MOV000XX()
+            case 164:
+                return RecordedonDateFlipVideoCamera()
+            case 165:
+                return CreatedonDateusingFlipShare()
+            case 166:
+                return VideoVanMijnTelefoon()
+            case 167:
+                return videogeluploadvanmijnmobiel()
+            case 168:
+                return VideoDesdemiTelefono()
+            case 169:
+                return videosubidodesdemitelefonomovil()
+            case 170:
+                return muuvee00XX()
+            case 171:
+                return _VIDEO_0XX()
+            case 172:
+                return Youhavereceivedanewmessage()
+            case 173:
+                return MyGreatMovie()
+            case 174:
+                return MyFirstProject()
+            case 175:
+                return Stopmotionavi()
+            case 176:
+                return QuickCaptureVideoDate()
+            case 177:
+                return WebcamYYYYMMDD()
+            case 178:
+                return WebcamRecordedVideoDate()
+            case 179:
+                return WebcamvideoDate()
         }
     }
 
-    // format: "MOV ####"
+    // format: "MOV XXXX"
     def MOV() {
         return "MOV " + randomXXXX()
     }
 
-    // format: "100 ####"
+    // format: "100 XXXX"
     def Hundred() {
         return "100 " + randomXXXX()
     }
 
-    // format: "SAM ####"
+    // format: "SAM XXXX"
     def SAM() {
         return "SAM " + randomXXXX()
     }
 
-    // format: "DSC ####"
+    // format: "DSC XXXX"
     def DSC() {
         return "DSC " + randomXXXX()
     }
 
-    // format: "SDV ####"
+    // format: "SDV XXXX"
     def SDV() {
         return "SDV " + randomXXXX()
     }
 
-    // format: "DSCF####"
+    // format: "DSCFXXXX"
     def DSCF() {
         return "DSCF" + randomXXXX()
     }
 
-    // format: "DSCN####"
+    // format: "DSCNXXXX"
     def DSCN() {
         return "DSCN" + randomXXXX()
     }
 
-    // format: "PICT####"
+    // format: "PICTXXXX"
     def PICT() {
         return "PICT" + randomXXXX()
     }
 
-    // format: "MAQ0####"
+    // format: "MAQ0XXXX"
     def MAQ0() {
         return "MAQ0" + randomXXXX()
     }
 
-    // format: "FILE####"
+    // format: "FILEXXXX"
     def FILE() {
         return "FILE" + randomXXXX()
     }
 
-    // format: "GOPR####"
+    // format: "GOPRXXXX"
     def GOPR() {
         return "GOPR" + randomXXXX()
     }
 
-    // format: "GP01####"
+    // format: "GP01XXXX"
     def GP01() {
         return "GP01" + randomXXXX()
     }
 
-    // format: "GX01####"
+    // format: "GX01XXXX"
     def GX01() {
         return "GX01" + randomXXXX()
     }
 
-    // format: "DJI ####"
+    // format: "DJI XXXX" TODO: the modifier should be (0000-2000)
     def DJI() {
         return "DJI " + randomXXXX()
     }
 
-    // format: "HNI 0XXX" (three digits)
+    // format: "HNI 0XXX" (XXX random 000-100)
     def HNI() {
-        // format: HNI 0XXX (XXX random 000-999)
-        return "HNI 0" + String.format("%03d", (int) (Math.random() * 1000))
+        return "HNI 0" + String.format("%03d", (int) (Math.random() * 101))
     }
 
-    // format: "WA0XXX" (three digits)
+    // format: "WA0XXX" (XXX random 000-999)
     def WA0() {
-        // format: WA0XXX (XXX random 000-999)
         return "WA0" + String.format("%03d", (int) (Math.random() * 1000))
     }
 
@@ -666,7 +1063,7 @@ class digTube {
         }
     }
 
-    // format: "P100 ####"
+    // format: "P100 XXXX" TODO: the modifier should be (0000-1999)
     def P100() {
         return "P100 " + randomXXXX()
     }
@@ -685,7 +1082,7 @@ class digTube {
         }
     }
 
-    // format: "My Stupeflix Video" or "My Stupeflix Video XXXX"
+    // format: "My Stupeflix Video" or "My Stupeflix Video XXXX" TODO: possible modifier to option 1: YYYYMMDD
     def MyStupeflixVideo(int modifier = 0) {
         if (modifier == 0) {
             return "My Stupeflix Video"
@@ -694,7 +1091,7 @@ class digTube {
         }
     }
 
-    // format: "AUD-####"
+    // format: "AUD-XXXX"
     def AUD() {
         return "AUD-" + randomXXXX()
     }
@@ -729,7 +1126,7 @@ class digTube {
         return "Clips4Sale"
     }
 
-    // format: "Axon Body ^ Video"
+    // format: "Axon Body ^ Video" TODO: caret now is asterisk?
     def AxonBodyVideo() {
         return "Axon Body ^ Video"
     }
@@ -760,7 +1157,7 @@ class digTube {
         }
     }
 
-    // format: "MOVI####"
+    // format: "MOVIXXXX" (0000-1050)
     def MOVI() {
         return "MOVI" + randomXXXX(1050)
     }
@@ -770,12 +1167,12 @@ class digTube {
         return "GMT" + YYYYMMDDGenNew()
     }
 
-    // format: "SVM A####"
+    // format: "SVM AXXXX"
     def SVM() {
         return "SVM A" + randomXXXX(1000)
     }
 
-    // format: "KVID ####"
+    // format: "KVID XXXX"
     def KVID() {
         return "KVID " + randomXXXX(1000)
     }
@@ -785,17 +1182,18 @@ class digTube {
         return "My Videolicious Video"
     }
 
-    // format: "M2U0####"
+    // format: "M2U0XXXX"
     def M2U0() {
         return "M2U0" + randomXXXX()
     }
 
-    // format: "GH01####"
+    // format: "GH01XXXX" TODO: possible date modifier: Month DD, YYYY
     def GH01() {
         return "GH01" + randomXXXX()
     }
 
-    // format: "Month D, YYYY" (e.g. "January 1, 2020")
+    // format: "Month D, YYYY" (e.g. "January 1, 2020") TODO: this was a misunderstanding,
+    // it should be DD and it should be part of the above GH01 method
     def phoneDate() {
         def months = ["January", "February", "March", "April", "May", "June",
                       "July", "August", "September", "October", "November", "December"]
@@ -805,24 +1203,44 @@ class digTube {
         return month + " " + day + ", " + year
     }
 
-    // format: "MAH0####"
+    // format: "MAH0XXXX"
     def MAH0() {
         return "MAH0" + randomXXXX()
     }
 
-    // format: "CIMG####"
+    // format: "CIMGXXXX"
     def CIMG() {
         return "CIMG" + randomXXXX()
     }
 
-    // format: "IMGP####"
+    // format: "IMGPXXXX"
     def IMGP() {
         return "IMGP" + randomXXXX()
     }
 
-    // format: "MOV0####"
+    // format: "MOV0XXXX"
     def MOV0() {
         return "MOV0" + randomXXXX()
+    }
+
+    // format: "MUSIC0X.DAT" where X is an integer (0-9)
+    def MUSIC0X(){
+        return "MUSIC0" + (int)(Math.random()*10) + ".DAT"
+    }
+
+    // format: REC XXXX
+    def RECXXXX(){
+        return "REC " + randomXXXX()
+    }
+
+    // format: AVI00XXX (000-100)
+    def AVI00XXX(){
+        return "AVI00" + String.format("%03d", (int)(Math.random()*101))
+    }
+
+    // format: AVI 0XXX (001-150)
+    def AVI0XXX(){
+        return "AVI 0" + String.format("%03d", (int)(Math.random()*150 + 1))
     }
 
     // format: "4XXX" where X are hex/digit chars
@@ -846,6 +1264,881 @@ class digTube {
     def Video4() {
         return "Video " + four()
     }
+
+    // format: M4H0XXXX
+    def M4H0XXXX() {
+        return "M4H0" + randomXXXX()
+    }
+
+    // format: M4V0XXXX
+    def M4V0XXXX() {
+        return "M4V0" + randomXXXX()
+    }
+
+    // format: SDC1XXXX
+    def SDC1XXXX() {
+        return "SDC1" + randomXXXX()
+    }
+
+    // format: SANYXXXX
+    def SANYXXXX() {
+        return "SANY" + randomXXXX()
+    }
+
+    // format: HPIMXXXX
+    def HPIMXXXX() {
+        return "HPIM" + randomXXXX()
+    }
+
+    // format: DEDCXXXX
+    def DEDCXXXX() {
+        return "DEDC" + randomXXXX()
+    }
+
+    // format: XXXX.mp4
+    def XXXXmp4() {
+        return randomXXXX() + ".mp4"
+    }
+
+    // format: VID0XXXX (0000-5000)
+    def VID0XXXX() {
+        return "VID0" + randomXXXX(5000)
+    }
+
+    // format: DSC 0XXXX (0000-5000)
+    def DSC0XXXX() {
+        return "DSC 0" + randomXXXX(5000)
+    }
+
+    // format: CAM0XXXX (0000-5000)
+    def CAM0XXXX() {
+        return "CAM0" + randomXXXX(5000)
+    }
+
+    // format: AMBAXXXX (0001-5000)
+    def AMBAXXXX() {
+        return "AMBA" + randomXXXX(5000)
+    }
+
+    // format: HDV 0XXXX (0001-5000)
+    def HDV0XXXX() {
+        return "HDV 0" + randomXXXX(5000)
+    }
+
+    // format: DSCIXXXX (0001-4000)
+    def DSCIXXXX() {
+        return "DSCI" + randomXXXX(4000)
+    }
+
+    // format: SNV3XXXX (0001-3000)
+    def SNV3XXXX() {
+        return "SNV3" + randomXXXX(3000)
+    }
+
+    // format: MOVXXXXA (0001-3000)
+    def MOVXXXXA() {
+        return "MOV" + randomXXXX(3000) + "A"
+    }
+
+    // format: Zi6 XXXX (0001-2000)
+    def Zi6XXXX() {
+        return "Zi6 " + randomXXXX(2000)
+    }
+
+    // format: ClipXXXX (0000-2000)
+    def ClipXXXX() {
+        return "Clip" + randomXXXX(1999)
+    }
+
+    // format: YDXJXXXX (0001-2000)
+    def YDXJXXXX() {
+        return "YDXJ" + randomXXXX(2000)
+    }
+
+    // format: 0XXXX.MTS (0000-2000)
+    def _0XXXXMTS() {
+        return randomXXXX(1999) + ".MTS"
+    }
+
+    // format: SSPX(XXXX) (0001-2000)
+    def SSPXXXX() {
+        return "SSPX(" + randomXXXX(2000) + ")"
+    }
+
+    // format: 00XXXXA (0001-2000)
+    def _00XXXXA() {
+        return "00" + randomXXXX(2000) + "A"
+    }
+
+    // format: IMAGXXXX (0000-2000)
+    def IMAGXXXX() {
+        return "IMAG" + randomXXXX(1999)
+    }
+
+    // format: CXXXX (0000-2000)
+    def CXXXX() {
+        return "C" + randomXXXX(1999)
+    }
+
+    // format: SUNPXXXX (0000-1500)
+    def SUNPXXXX() {
+        return "SUNP" + randomXXXX(1499)
+    }
+
+    // format: Picture XXX (001-1220)
+    def PictureXXX() {
+        return "Picture " + String.format("%03d", (int)(Math.random()*1220 + 1))
+    }
+
+    // format: PC10XXXX (0001-1050)
+    def PC10XXXX() {
+        return "PC10" + randomXXXX(1050)
+    }
+
+    // format: PTDCXXXX (0000-1000)
+    def PTDCXXXX() {
+        return "PTDC" + randomXXXX(999)
+    }
+
+    // format:  ВидеоXXXX (0000-1000)
+    def VideoCyrillicXXXX() {
+        return "Видео" + randomXXXX(999)
+    }
+
+    // format: VCLPXXXX (0001-1000)
+    def VCLPXXXX() {
+        return "VCLP" + randomXXXX(1000)
+    }
+
+    // format: FHDXXXX (0001-1000)
+    def FHDXXXX() {
+        return "FHD" + randomXXXX(1000)
+    }
+
+    // format: Moto_0XXX (000-999)
+    def Moto_0XXX() {
+        return "Moto_0" + String.format("%03d", (int)(Math.random()*1000))
+    }
+
+    // format: WEB_0XXX (000-999)
+    def WEB_0XXX() {
+        return "WEB_0" + String.format("%03d", (int)(Math.random()*1000))
+    }
+
+    // format: P1XX0XXX (01-35) (001-999)
+    def P1XX0XXX() {
+        return "P" + String.format("%02d", (int)(Math.random()*35 + 1)) + "X0" + String.format("%03d", (int)(Math.random()*999 + 1))
+    }
+
+    // format: im000XXX (001-899)
+    def im000XXX() {
+        return "im000" + String.format("%03d", (int)(Math.random()*899 + 1))
+    }
+
+    // format: ZOOM0XXX (001-800)
+    def ZOOM0XXX() {
+        return "ZOOM0" + String.format("%03d", (int)(Math.random()*800 + 1))
+    }
+
+    // format: SV A0XXX (001-600)
+    def SVA0XXX() {
+        return "SV A0" + String.format("%03d", (int)(Math.random()*600 + 1))
+    }
+
+    // format: Videoplayback XXX (1-500)
+    def VideoplaybackXXX() {
+        return "Videoplayback " + String.format("%03d", (int)(Math.random()*500 + 1))
+    }
+
+    // format: GEDV0XXX (001-500)
+    def GEDV0XXX() {
+        return "GEDV0" + String.format("%03d", (int)(Math.random()*500 + 1))
+    }
+
+    // format: “0001 0XXX” (019-500)
+    def _00010XXX() {
+        return "\0001 0" + String.format("%03d", (int)(Math.random()*482 + 19))
+    }
+
+    // format: ACTP0XXX (001-400)
+    def ACTP0XXX() {
+        return "ACTP0" + String.format("%03d", (int)(Math.random()*400 + 1))
+    }
+
+    // format: PAXX0XXX (00-30) (001-499)
+    def PAXX0XXX() {
+        return "PA" + String.format("%02d", (int)(Math.random()*31)) + "0" + String.format("%03d", (int)(Math.random()*499 + 1))
+    }
+
+    // format: PBXX0XXX (00-30) (001-499)
+    def PBXX0XXX() {
+        return "PB" + String.format("%02d", (int)(Math.random()*31)) + "0" + String.format("%03d", (int)(Math.random()*499 + 1))
+    }
+
+    // format: IM000XXX (000-400)
+    def IM000XXX() {
+        return "IM000" + String.format("%03d", (int)(Math.random()*401))
+    }
+
+    // format: MAV 0XXX (000-399)
+    def MAV0XXX() {
+        return "MAV 0" + String.format("%03d", (int)(Math.random()*400))
+    }
+
+    // format: MOVIE 0XXX (000-300)
+    def MOVIE0XXX() {
+        return "MOVIE 0" + String.format("%03d", (int)(Math.random()*300))
+    }
+
+    // format: ANMR0XXX (000-300)
+    def ANMR0XXX() {
+        return "ANMR0" + String.format("%03d", (int)(Math.random()*300))
+    }
+
+    // format: Snímek XXX (001-300)
+    def SnimekXXX() {
+        return "Snímek " + String.format("%03d", (int)(Math.random()*300 + 1))
+    }
+
+    // format: DIGI0XXX (001-300)
+    def DIGI0XXX() {
+        return "DIGI0" + String.format("%03d", (int)(Math.random()*300 + 1))
+    }
+
+    // format: ASF 0XXX (001-300)
+    def ASF0XXX() {
+        return "ASF 0" + String.format("%03d", (int)(Math.random()*300 + 1))
+    }
+
+    // format: VXX0XXX (00-50) (101-300)
+    def VXX0XXX() {
+        return "V" + String.format("%02d", (int)(Math.random()*51)) + "0" + String.format("%03d", (int)(Math.random()*200 + 101))
+    }
+
+    // format: IONX0XXX (001-250)
+    def IONX0XXX() {
+        return "IONX0" + String.format("%03d", (int)(Math.random()*250 + 1))
+    }
+
+    // format: VICO0XXX (001-250)
+    def VICO0XXX() {
+        return "VICO0" + String.format("%03d", (int)(Math.random()*250 + 1))
+    }
+
+    // format: ArcSoft VideoXXX (1-249)
+    def ArcSoftVideoXXX() {
+        return "ArcSoft Video" + String.format("%03d", (int)(Math.random()*249 + 1))
+    }
+
+    // format: PRMS0XXX (001-200)
+    def PRMS0XXX() {
+        return "PRMS0" + String.format("%03d", (int)(Math.random()*200 + 1))
+    }
+
+    // format: SMOV0XXX (001-200)
+    def SMOV0XXX() {
+        return "SMOV0" + String.format("%03d", (int)(Math.random()*200 + 1))
+    }
+
+    // format: RCA 0XXX (001-200)
+    def RCA0XXX() {
+        return "RCA 0" + String.format("%03d", (int)(Math.random()*200 + 1))
+    }
+
+    // format: MOVA0XXX (001-200)
+    def MOVA0XXX() {
+        return "MOVA0" + String.format("%03d", (int)(Math.random()*200 + 1))
+    }
+
+    // format: “Sequence XXX” (001-200)
+    def SequenceXXX() {
+        return "Sequence " + String.format("%03d", (int)(Math.random()*200 + 1))
+    }
+
+    // format: WideoXXX (000-199)
+    def WideoXXX() {
+        return "Wideo" + String.format("%03d", (int)(Math.random()*200))
+    }
+
+    // format: MAX 0XXX (001-150)
+    def MAX0XXX() {
+        return "MAX 0" + String.format("%03d", (int)(Math.random()*150 + 1))
+    }
+
+    // format: MDGC0XXX (001-150)
+    def MDGC0XXX() {
+        return "MDGC0" + String.format("%03d", (int)(Math.random()*150 + 1))
+    }
+
+    // format: PCDV0XXX (001-150)
+    def PCDV0XXX() {
+        return "PCDV0" + String.format("%03d", (int)(Math.random()*150 + 1))
+    }
+
+    // format: HD0 0XXX (000-120)
+    def HD00XXX() {
+        return "HD0 0" + String.format("%03d", (int)(Math.random()*121))
+    }
+
+    // format: “Filmato 0XXX” (001-120)
+    def Filmato0XXX() {
+        return "Filmato 0" + String.format("%03d", (int)(Math.random()*120 + 1))
+    }
+
+    // format: “Il mio filmato X” (1-100)
+    def IlMioFilmatoX() {
+        return "Il mio filmato " + (int)(Math.random()*100 + 1)
+    }
+
+    // format: LOOP0XXX (001-100)
+    def LOOP0XXX() {
+        return "LOOP0" + String.format("%03d", (int)(Math.random()*100 + 1))
+    }
+
+    // format: MAX 0XXX (001-100)
+    def MAX_0XXX() {
+        return "MAX 0" + String.format("%03d", (int)(Math.random()*100 + 1))
+    }
+
+    // format: SMDC0XXX (001-100)
+    def SMDC0XXX() {
+        return "SMDC0" + String.format("%03d", (int)(Math.random()*100 + 1))
+    }
+
+    // format: HUNT0XXX (001-100)
+    def HUNT0XXX() {
+        return "HUNT0" + String.format("%03d", (int)(Math.random()*100 + 1))
+    }
+
+    // format: ACXS0XXX (001-100)
+    def ACXS0XXX() {
+        return "ACXS0" + String.format("%03d", (int)(Math.random()*100 + 1))
+    }
+
+    // format: MVC XXXV (001-100)
+    def MVCXXXV() {
+        return "MVC " + String.format("%03d", (int)(Math.random()*100 + 1)) + "V"
+    }
+
+    // format: MA0 00XX (00-99)
+    def MA000XX() {
+        return "MA0 00" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: MMF00XX (00-99)
+    def MMF00XX() {
+        return "MMF00" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: G01000XX (10-99)
+    def G01000XX() {
+        return "G01000" + String.format("%02d", (int)(Math.random()*90 + 10))
+    }
+
+    // format: PCXX00XX (00-30) (01-99)
+    def PCXX00XX() {
+        return "PC" + String.format("%02d", (int)(Math.random()*31)) + "00" + String.format("%02d", (int)(Math.random()*99 + 1))
+    }
+
+    // format: “Sequence XX X” (01-99) (1-3)
+    def SequenceXX_X() {
+        return "\"Sequence " + String.format("%02d", (int)(Math.random()*99 + 1)) + " " + ((int)(Math.random()*3 + 1)) + "\""
+    }
+
+    // format: “My Project X” (0-50)
+    def MyProjectX() {
+        return "\"My Project " + (int)(Math.random()*51) + "\""
+    }
+
+    // format: "Kazam Screencast 000XX" (01-50)
+    def KazamScreencast000XX() {
+        return "\"Kazam Screencast 000" + String.format("%02d", (int)(Math.random()*50 + 1)) + "\""
+    }
+
+    // format: CADDX0000XX (01-50)
+    def CADDX0000XX() {
+        return "CADDX0000" + String.format("%02d", (int)(Math.random()*50 + 1))
+    }
+
+    // format: ZOE 00XX (01-50)
+    def ZOE00XX() {
+        return "ZOE 00" + String.format("%02d", (int)(Math.random()*50 + 1))
+    }
+
+    // format: “Video_ts.vob”
+    def Video_ts_vob() {
+        return "\"Video_ts.vob\""
+    }
+
+    // format: “MicrosoftTeams Video”
+    def MicrosoftTeamsVideo() {
+        return "\"MicrosoftTeams Video\""
+    }
+
+    // format: “Axon Flex Video”
+    def AxonFlexVideo() {
+        return "\"Axon Flex Video\""
+    }
+
+    // format: “Test upload”
+    def TestUpload() {
+        return "\"Test upload\""
+    }
+
+    // format: “Moviemakeronline com”
+    def Moviemakeronlinecom() {
+        return "\"Moviemakeronline com\""
+    }
+
+    // format: “myvideo convert2video com”
+    def myvideoconvert2videocom() {
+        return "\"myvideo convert2video com\""
+    }
+
+    // format: "Myvideo imagetovideo com"
+    def Myvideoimagetovideocom() {
+        return "\"Myvideo imagetovideo com\""
+    }
+
+    // format: "I created this video with the YouTube Slideshow Creator"
+    def YouTubeSlideshowCreator() {
+        return "\"I created this video with the YouTube Slideshow Creator\""
+    }
+
+    // format: "I created this video with the YouTube Video Editor"
+    def YouTubeVideoEditor() {
+        return "\"I created this video with the YouTube Video Editor\""
+    }
+
+    // format: “Sent from my blackberry smartphone"
+    def SentFromMyBlackberrySmartphone() {
+        return "\"Sent from my blackberry smartphone\""
+    }
+
+    // format: “Video from Tweetcaster”
+    def VideoFromTweetcaster() {
+        return "\"Video from Tweetcaster\""
+    }
+
+    // format: “My Ezvid Video”
+    def MyEzvidVideo() {
+        return "\"My Ezvid Video\""
+    }
+
+    // format: "This video was uploaded from an Android phone"
+    def UploadedFromAndroidPhone() {
+        return "\"This video was uploaded from an Android phone\""
+    }
+
+    // format: “.VOB”
+    def VOB() {
+        return "\".VOB\""
+    }
+
+    // format: "копия видео"
+    def copyVideoCyrillic() {
+        return "\"копия видео\""
+    }
+
+    // format: "копия видео Копия видео"
+    def copyVideoCyrillicFull() {
+        return "\"копия видео Копия видео\""
+    }
+
+    // format: “Sprint PictureMail”
+    def SprintPictureMail() {
+        return "\"Sprint PictureMail\""
+    }
+
+    // format: “Temp video for share”
+    def Tempvideoforshare() {
+        return "\"Temp video for share\""
+    }
+
+    // format: “My stop motion movie”
+    def MyStopMotionMovie() {
+        return "\"My stop motion movie\""
+    }
+
+    // format: “XiaoYing video”
+    def XiaoYingvideo() {
+        return "\"XiaoYing video\""
+    }
+
+    // format: “Dvgrab”
+    def Dvgrab() {
+        return "\"Dvgrab\""
+    }
+
+    // format: “Stop motion.avi”
+    def Stopmotionavi() {
+        return "\"Stop motion.avi\""
+    }
+
+    // format: “QuickCapture Video - Month D, YYYY” (>2007, <2013) TODO: use phone date gen
+    def QuickCaptureVideoDate() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 5) + 2020
+        return "\"QuickCapture Video - " + month + " " + day + ", " + year + "\""
+    }
+
+    // format: Webcam YYYYMMDD (>2007, <2010)
+    def WebcamYYYYMMDD() {
+        int year = (int) (Math.random() * 3) + 2007
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Webcam " + String.format("%04d%02d%02d", year, month, day)
+    }
+
+    // format: Webcam Recorded Video - Month D, YYYY (>2008, <2010)
+    def WebcamRecordedVideoDate() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 2) + 2008
+        return "Webcam Recorded Video - " + month + " " + day + ", " + year
+    }
+
+    // format: Webcam video Month D, YYYY (>2010, <2012)
+    def WebcamvideoDate() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 2) + 2010
+        return "Webcam video " + month + " " + day + ", " + year
+    }
+
+    // format: “Project of DD Mth 2011 PDT”
+    def ProjectOfDDMth2011PDT() {
+        def months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        return "Project of " + String.format("%02d", day) + " " + month + " 2011 PDT"
+    }
+
+    // format: Webcam video from Month D, YYYY (>2011, <2016)
+    def WebcamvideofromDate() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 5) + 2011
+        return "Webcam video from " + month + " " + day + ", " + year
+    }
+
+    // format: SCR YYYYMMDD (>2014, <2018)
+    def SCRYYYYMMDD() {
+        int year = (int) (Math.random() * 4) + 2014
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "SCR " + String.format("%04d%02d%02d", year, month, day)
+    }
+
+    // format: Flipagram Month YYYY (>2013, <2019)
+    def FlipagramMonthYYYY() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def year = (int) (Math.random() * 6) + 2013
+        return "Flipagram " + month + " " + year
+    }
+
+    // format: Iw3mp YYYYMMDD (>2008, <2020)
+    def Iw3mpYYYYMMDD() {
+        int year = (int) (Math.random() * 12) + 2008
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Iw3mp " + String.format("%04d%02d%02d", year, month, day)
+    }
+
+    // format: AR.Drone 2.0 Video: YYYY” (>2015, <2021)
+    def ARDrone20VideoYYYY() {
+        int year = (int) (Math.random() * 6) + 2015
+        return "AR.Drone 2.0 Video: " + year
+    }
+
+    // format: WA VID YYYYMMDD (>2018, <2023)
+    def WAVIDYYYYMMDD() {
+        int year = (int) (Math.random() * 5) + 2018
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "WA VID " + String.format("%04d%02d%02d", year, month, day)
+    }
+
+    // format: XRecorder DDMMYYYY (>2021, <2024)
+    def XRecorderDDMMYYYY() {
+        int year = (int) (Math.random() * 3) + 2021
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "XRecorder " + String.format("%02d%02d%04d", day, month, year)
+    }
+
+    // format: CODWAWMP YYYY MM DD (>2008, <2023)
+    def CODWAWMPYYYYMMDD() {
+        int year = (int) (Math.random() * 15) + 2008
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "CODWAWMP " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Hl2 YYYY MM DD (>2008, <2023)
+    def Hl2YYYYMMDD() {
+        int year = (int) (Math.random() * 15) + 2008
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Hl2 " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Grand Theft Auto 5 YYYY MM DD (>2008)
+    def GrandTheftAuto5YYYYMMDD() {
+        int year = (int) (Math.random() * 15) + 2008
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Grand Theft Auto 5 " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Javaw YYYY MM DD (Game Capture) (>2009)
+    def JavawYYYYMMDD() {
+        int year = (int) (Math.random() * 14) + 2009
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Javaw " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Chrome YYYY MM DD (>2010)
+    def ChromeYYYYMMDD() {
+        int year = (int) (Math.random() * 13) + 2010
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Chrome " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Bandicam YYYY MM DD (>2010)
+    def BandicamYYYYMMDD() {
+        int year = (int) (Math.random() * 13) + 2010
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Bandicam " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: Screen Recording YYYY MM DD (>2012)
+    def ScreenRecordingYYYYMMDD() {
+        int year = (int) (Math.random() * 12) + 2012
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Screen Recording " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: YouCut YYYYMMDD (>May 2018)
+    def YouCutYYYYMMDD() {
+        return "YouCut " + YYYYMMDDGenNew(2018)
+    }
+
+    // format: Km YYYYMMDD (>2021)
+    def KmYYYYMMDD() {
+        return "Km " + YYYYMMDDGenNew(2021)
+    }
+
+    // format: Simplescreenrecorder YYYY MM DD (>2023)
+    def SimplescreenrecorderYYYYMMDD() {
+        int year = (int) (Math.random() * 2) + 2023
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "Simplescreenrecorder " + String.format("%04d %02d %02d", year, month, day)
+    }
+
+    // format: 720p YYMMDD (>2023)
+    def _720pYYMMDD() {
+        int year = (int) (Math.random() * 2) + 23
+        int month = (int) (Math.random() * 12) + 1
+        int day = (int) (Math.random() * 28) + 1
+        return "720p " + String.format("%02d%02d%02d", year, month, day)
+    }
+
+    // format: XRecorder YYYYMMDD (>2024)
+    def XRecorderYYYYMMDD() {
+        return "XRecorder " + YYYYMMDDGenNew(2024)
+    }
+
+    // end of old forgotten video methods ------------------------------------------------
+
+
+    // random low-view video methods ------------------------------------------------
+
+    /*
+     * Produce a random low-view video keyphrase between 2006 and 2008.
+     *
+     * @return generated keyphrase string
+     */
+    def lowViewVideo2000(){
+        int randomNum = (int) (Math.random() * 8) + 1
+        switch (randomNum) {
+            case 1:
+                return Zi6XXXX()
+            case 2:
+                return ClipXXXX()
+            case 3:
+                return YDXJXXXX()
+            case 4:
+                return _0XXXXMTS()
+            case 5:
+                return SSPXXXX()
+            case 6:
+                return _00XXXXA()
+            case 7:
+                return IMAGXXXX()
+            case 8:
+                return CXXXX()
+        }
+    }
+
+    // format: “You have new picture mail! (video)”
+    def pictureMail() {
+        return "\"You have new picture mail! (video)\""
+    }
+
+    // format: “Media1.3gp”
+    def media13gp() {
+        return "\"Media1.3gp\""
+    }
+
+    // format: “Media1.3g2”
+    def media13g2() {
+        return "\"Media1.3g2\""
+    }
+
+    // format: “Video.3g2”
+    def video3g2() {
+        return "\"Video.3g2\""
+    }
+
+    // format: “New Multimedia Message”
+    def newMultimediaMessage() {
+        return "\"New Multimedia Message\""
+    }
+
+    // format: “Multimedia Message”
+    def multimediaMessage() {
+        return "\"Multimedia Message\""
+    }
+
+    // format: “Video from my phone”
+    def videofrommyphone() {
+        return "\"Video from my phone\""
+    }
+
+    // format: “Video uploaded from my mobile phone”
+    def videouploadedfrommymobilephone() {
+        return "\"Video uploaded from my mobile phone\""
+    }
+
+    // format: “For Month DD, YYYY”
+    def ForMonthDDYYYY() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 3) + 2006
+        return "\"For " + month + " " + day + ", " + year + "\""
+    }
+
+    // format: “Recorded on Month DD, YYYY using a Flip Video Camcorder”
+    def RecordedonDateFlipVideoCamcorder() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 3) + 2006
+        return "\"Recorded on " + month + " " + day + ", " + year + " using a Flip Video Camcorder\""
+    }
+
+    // format: Video0XX
+    def Video0XX() {
+        return "Video0" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: Vid0XX
+    def Vid0XX() {
+        return "Vid0" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: MOV000XX
+    def MOV000XX() {
+        return "MOV000" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: “Recorded on Month DD, YYYY using a Flip Video Camera”
+    def RecordedonDateFlipVideoCamera() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 3) + 2006
+        return "\"Recorded on " + month + " " + day + ", " + year + " using a Flip Video Camera\""
+    }
+
+    // format: “Created on Month DD, YYYY using FlipShare”
+    def CreatedonDateusingFlipShare() {
+        def months = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+        def month = months[(int) (Math.random() * months.size())]
+        def day = (int) (Math.random() * 28) + 1
+        def year = (int) (Math.random() * 3) + 2006
+        return "\"Created on " + month + " " + day + ", " + year + " using FlipShare\""
+    }
+
+    // format: “Video van Mijn telefoon”
+    def VideoVanMijnTelefoon() {
+        return "\"Video van Mijn telefoon\""
+    }
+
+    // format: "video geüpload van mijn mobiel"
+    def videogeluploadvanmijnmobiel() {
+        return "\"video geüpload van mijn mobiel\""
+    }
+
+    // format: “Vídeo desde mi teléfono”
+    def VideoDesdemiTelefono() {
+        return "\"Vídeo desde mi teléfono\""
+    }
+
+    // format: "vídeo subido desde mi teléfono móvil"
+    def videosubidodesdemitelefonomovil() {
+        return "\"vídeo subido desde mi teléfono móvil\""
+    }
+
+    // format: muuvee00XX
+    def muuvee00XX() {
+        return "muuvee00" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: 0_VIDEO_0XX
+    def _VIDEO_0XX() {
+        return "0_VIDEO_0" + String.format("%02d", (int)(Math.random()*100))
+    }
+
+    // format: "You have received a new message"
+    def Youhavereceivedanewmessage() {
+        return "\"You have received a new message\""
+    }
+
+    // format: “My Great Movie”
+    def MyGreatMovie() {
+        return "\"My Great Movie\""
+    }
+
+    // format: “My First Project”
+    def MyFirstProject() {
+        return "\"My First Project\""
+    }
+
+    // end of random low-view video methods ------------------------------------------------
 
     /**
      * Randomly choose between a new-style or old-style keyphrase generator.
@@ -911,6 +2204,57 @@ class digTube {
                 [display: 'Com Oculus Vrshell', method: 'ComOculusVrshell'],
                 [display: 'Com Oculus Metacam', method: 'ComOculusMetacam'],
                 [display: 'Desktop', method: 'Desktop'],
+                [display: 'Videoplayback', method: 'Videoplayback'],
+                [display: 'Video Output', method: 'VideoOutput'],
+                [display: 'KM', method: 'KM'],
+                [display: 'Portrait Video Nanny Canon', method: 'PortraitVideoNannyCanon'],
+                [display: 'Sequence', method: 'Sequence'],
+                [display: 'Video Assignment', method: 'VideoAssignment'],
+                [display: 'Untitled Video Made with Clipchamp', method: 'UntitledVideoMadeClipchamp'],
+                [display: 'Bandicam', method: 'Bandicam'],
+                [display: 'Untitled Design', method: 'UntitledDesign'],
+                [display: 'Javaw', method: 'Javaw'],
+                [display: 'Injected', method: 'Injected'],
+                [display: 'YouCut YYYYMMDD', method: 'YouCutYYYYMMDD'],
+                [display: 'Km YYYYMMDD', method: 'KmYYYYMMDD'],
+                [display: 'Simplescreenrecorder YYYY MM DD', method: 'SimplescreenrecorderYYYYMMDD'],
+                [display: '720p YYMMDD', method: '_720pYYMMDD'],
+                [display: 'XRecorder YYYYMMDD', method: 'XRecorderYYYYMMDD'],
+                [display: 'XRecorder DDMMYYYY', method: 'XRecorderDDMMYYYY'],
+                [display: 'WA VID YYYYMMDD', method: 'WAVIDYYYYMMDD'],
+                [display: 'AR.Drone 2.0 Video: YYYY', method: 'ARDrone20VideoYYYY'],
+                [display: 'SCR YYYYMMDD', method: 'SCRYYYYMMDD'],
+                [display: 'Flipagram Month YYYY', method: 'FlipagramMonthYYYY'],
+                [display: 'Chrome YYYY MM DD', method: 'ChromeYYYYMMDD'],
+                [display: 'Bandicam YYYY MM DD', method: 'BandicamYYYYMMDD'],
+                [display: 'Screen Recording YYYY MM DD', method: 'ScreenRecordingYYYYMMDD'],
+                [display: 'MicrosoftTeams Video', method: 'MicrosoftTeamsVideo'],
+                [display: 'Axon Flex Video', method: 'AxonFlexVideo'],
+                [display: 'Test upload', method: 'TestUpload'],
+                [display: 'Moviemakeronline com', method: 'Moviemakeronlinecom'],
+                [display: 'myvideo convert2video com', method: 'myvideoconvert2videocom'],
+                [display: 'Myvideo imagetovideo com', method: 'Myvideoimagetovideocom'],
+                [display: 'YouTube Slideshow Creator', method: 'YouTubeSlideshowCreator'],
+                [display: 'YouTube Video Editor', method: 'YouTubeVideoEditor'],
+                [display: 'Sent from my blackberry smartphone', method: 'SentFromMyBlackberrySmartphone'],
+                [display: 'Video from Tweetcaster', method: 'VideoFromTweetcaster'],
+                [display: 'My Ezvid Video', method: 'MyEzvidVideo'],
+                [display: 'Uploaded from Android phone', method: 'UploadedFromAndroidPhone'],
+                [display: 'XiaoYing video', method: 'XiaoYingvideo'],
+                [display: 'Project of DD Mth 2011 PDT', method: 'ProjectOfDDMth2011PDT'],
+                [display: 'Webcam video from Month D, YYYY', method: 'WebcamvideofromDate'],
+                [display: 'Iw3mp YYYYMMDD', method: 'Iw3mpYYYYMMDD'],
+                [display: 'CODWAWMP YYYY MM DD', method: 'CODWAWMPYYYYMMDD'],
+                [display: 'Hl2 YYYY MM DD', method: 'Hl2YYYYMMDD'],
+                [display: 'Grand Theft Auto 5 YYYY MM DD', method: 'GrandTheftAuto5YYYYMMDD'],
+                [display: 'Javaw YYYY MM DD', method: 'JavawYYYYMMDD'],
+                [display: 'Kazam Screencast 000XX', method: 'KazamScreencast000XX'],
+                [display: 'CADDX0000XX', method: 'CADDX0000XX'],
+                [display: 'ZOE 00XX', method: 'ZOE00XX'],
+                [display: 'Video_ts.vob', method: 'Video_ts_vob'],
+                [display: '.VOB', method: 'VOB'],
+                [display: 'copyVideoCyrillic', method: 'copyVideoCyrillic'],
+                [display: 'copyVideoCyrillicFull', method: 'copyVideoCyrillicFull'],
 
                 // old / forgotten
                 [display: 'MOV', method: 'MOV'],
@@ -961,7 +2305,121 @@ class digTube {
                 [display: '4XXX (four)', method: 'four'],
                 [display: 'Trim 4', method: 'Trim4'],
                 [display: 'Copy 4', method: 'Copy4'],
-                [display: 'Video 4', method: 'Video4']
+                [display: 'Video 4', method: 'Video4'],
+                [display: 'MUSIC0X', method: 'MUSIC0X'],
+                [display: 'RECXXXX', method: 'RECXXXX'],
+                [display: 'AVI00XXX', method: 'AVI00XXX'],
+                [display: 'AVI0XXX', method: 'AVI0XXX'],
+                [display: 'M4H0XXXX', method: 'M4H0XXXX'],
+                [display: 'M4V0XXXX', method: 'M4V0XXXX'],
+                [display: 'SDC1XXXX', method: 'SDC1XXXX'],
+                [display: 'SANYXXXX', method: 'SANYXXXX'],
+                [display: 'HPIMXXXX', method: 'HPIMXXXX'],
+                [display: 'DEDCXXXX', method: 'DEDCXXXX'],
+                [display: 'XXXXmp4', method: 'XXXXmp4'],
+                [display: 'VID0XXXX', method: 'VID0XXXX'],
+                [display: 'DSC0XXXX', method: 'DSC0XXXX'],
+                [display: 'CAM0XXXX', method: 'CAM0XXXX'],
+                [display: 'AMBAXXXX', method: 'AMBAXXXX'],
+                [display: 'HDV0XXXX', method: 'HDV0XXXX'],
+                [display: 'DSCIXXXX', method: 'DSCIXXXX'],
+                [display: 'SNV3XXXX', method: 'SNV3XXXX'],
+                [display: 'MOVXXXXA', method: 'MOVXXXXA'],
+                [display: 'Zi6XXXX', method: 'Zi6XXXX'],
+                [display: 'ClipXXXX', method: 'ClipXXXX'],
+                [display: 'YDXJXXXX', method: 'YDXJXXXX'],
+                [display: '_0XXXXMTS', method: '_0XXXXMTS'],
+                [display: 'SSPXXXX', method: 'SSPXXXX'],
+                [display: '_00XXXXA', method: '_00XXXXA'],
+                [display: 'IMAGXXXX', method: 'IMAGXXXX'],
+                [display: 'CXXXX', method: 'CXXXX'],
+                [display: 'SUNPXXXX', method: 'SUNPXXXX'],
+                [display: 'PictureXXX', method: 'PictureXXX'],
+                [display: 'PC10XXXX', method: 'PC10XXXX'],
+                [display: 'PTDCXXXX', method: 'PTDCXXXX'],
+                [display: 'VideoCyrillicXXXX', method: 'VideoCyrillicXXXX'],
+                [display: 'VCLPXXXX', method: 'VCLPXXXX'],
+                [display: 'FHDXXXX', method: 'FHDXXXX'],
+                [display: 'Moto_0XXX', method: 'Moto_0XXX'],
+                [display: 'WEB_0XXX', method: 'WEB_0XXX'],
+                [display: 'P1XX0XXX', method: 'P1XX0XXX'],
+                [display: 'im000XXX', method: 'im000XXX'],
+                [display: 'ZOOM0XXX', method: 'ZOOM0XXX'],
+                [display: 'SVA0XXX', method: 'SVA0XXX'],
+                [display: 'VideoplaybackXXX', method: 'VideoplaybackXXX'],
+                [display: 'GEDV0XXX', method: 'GEDV0XXX'],
+                [display: '_00010XXX', method: '_00010XXX'],
+                [display: 'ACTP0XXX', method: 'ACTP0XXX'],
+                [display: 'PAXX0XXX', method: 'PAXX0XXX'],
+                [display: 'PBXX0XXX', method: 'PBXX0XXX'],
+                [display: 'IM000XXX', method: 'IM000XXX'],
+                [display: 'MAV0XXX', method: 'MAV0XXX'],
+                [display: 'MOVIE0XXX', method: 'MOVIE0XXX'],
+                [display: 'ANMR0XXX', method: 'ANMR0XXX'],
+                [display: 'SnimekXXX', method: 'SnimekXXX'],
+                [display: 'DIGI0XXX', method: 'DIGI0XXX'],
+                [display: 'ASF0XXX', method: 'ASF0XXX'],
+                [display: 'VXX0XXX', method: 'VXX0XXX'],
+                [display: 'IONX0XXX', method: 'IONX0XXX'],
+                [display: 'VICO0XXX', method: 'VICO0XXX'],
+                [display: 'ArcSoftVideoXXX', method: 'ArcSoftVideoXXX'],
+                [display: 'PRMS0XXX', method: 'PRMS0XXX'],
+                [display: 'SMOV0XXX', method: 'SMOV0XXX'],
+                [display: 'RCA0XXX', method: 'RCA0XXX'],
+                [display: 'MOVA0XXX', method: 'MOVA0XXX'],
+                [display: 'SequenceXXX', method: 'SequenceXXX'],
+                [display: 'WideoXXX', method: 'WideoXXX'],
+                [display: 'MAX0XXX', method: 'MAX0XXX'],
+                [display: 'MDGC0XXX', method: 'MDGC0XXX'],
+                [display: 'PCDV0XXX', method: 'PCDV0XXX'],
+                [display: 'HD00XXX', method: 'HD00XXX'],
+                [display: 'Filmato0XXX', method: 'Filmato0XXX'],
+                [display: 'IlMioFilmatoX', method: 'IlMioFilmatoX'],
+                [display: 'LOOP0XXX', method: 'LOOP0XXX'],
+                [display: 'MAX_0XXX', method: 'MAX_0XXX'],
+                [display: 'SMDC0XXX', method: 'SMDC0XXX'],
+                [display: 'HUNT0XXX', method: 'HUNT0XXX'],
+                [display: 'ACXS0XXX', method: 'ACXS0XXX'],
+                [display: 'MVCXXXV', method: 'MVCXXXV'],
+                [display: 'MA000XX', method: 'MA000XX'],
+                [display: 'MMF00XX', method: 'MMF00XX'],
+                [display: 'G01000XX', method: 'G01000XX'],
+                [display: 'PCXX00XX', method: 'PCXX00XX'],
+                [display: 'SequenceXX_X', method: 'SequenceXX_X'],
+                [display: 'MyProjectX', method: 'MyProjectX'],
+                [display: 'SprintPictureMail', method: 'SprintPictureMail'],
+                [display: 'Tempvideoforshare', method: 'Tempvideoforshare'],
+                [display: 'MyStopMotionMovie', method: 'MyStopMotionMovie'],
+                [display: 'Dvgrab', method: 'Dvgrab'],
+                [display: 'pictureMail', method: 'pictureMail'],
+                [display: 'media13gp', method: 'media13gp'],
+                [display: 'media13g2', method: 'media13g2'],
+                [display: 'video3g2', method: 'video3g2'],
+                [display: 'newMultimediaMessage', method: 'newMultimediaMessage'],
+                [display: 'multimediaMessage', method: 'multimediaMessage'],
+                [display: 'videofrommyphone', method: 'videofrommyphone'],
+                [display: 'videouploadedfrommymobilephone', method: 'videouploadedfrommymobilephone'],
+                [display: 'ForMonthDDYYYY', method: 'ForMonthDDYYYY'],
+                [display: 'RecordedonDateFlipVideoCamcorder', method: 'RecordedonDateFlipVideoCamcorder'],
+                [display: 'Video0XX', method: 'Video0XX'],
+                [display: 'Vid0XX', method: 'Vid0XX'],
+                [display: 'MOV000XX', method: 'MOV000XX'],
+                [display: 'RecordedonDateFlipVideoCamera', method: 'RecordedonDateFlipVideoCamera'],
+                [display: 'CreatedonDateusingFlipShare', method: 'CreatedonDateusingFlipShare'],
+                [display: 'VideoVanMijnTelefoon', method: 'VideoVanMijnTelefoon'],
+                [display: 'videogeluploadvanmijnmobiel', method: 'videogeluploadvanmijnmobiel'],
+                [display: 'VideoDesdemiTelefono', method: 'VideoDesdemiTelefono'],
+                [display: 'videosubidodesdemitelefonomovil', method: 'videosubidodesdemitelefonomovil'],
+                [display: 'muuvee00XX', method: 'muuvee00XX'],
+                [display: '_VIDEO_0XX', method: '_VIDEO_0XX'],
+                [display: 'Youhavereceivedanewmessage', method: 'Youhavereceivedanewmessage'],
+                [display: 'MyGreatMovie', method: 'MyGreatMovie'],
+                [display: 'MyFirstProject', method: 'MyFirstProject'],
+                [display: 'Stopmotionavi', method: 'Stopmotionavi'],
+                [display: 'QuickCaptureVideoDate', method: 'QuickCaptureVideoDate'],
+                [display: 'WebcamYYYYMMDD', method: 'WebcamYYYYMMDD'],
+                [display: 'WebcamRecordedVideoDate', method: 'WebcamRecordedVideoDate'],
+                [display: 'WebcamvideoDate', method: 'WebcamvideoDate']
         ]
 
         keyphrases.eachWithIndex { kp, idx ->
